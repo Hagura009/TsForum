@@ -1,16 +1,17 @@
 import express from 'express';
-import usersRouter from './routes/users.routes';
+import user_router from './users';
+import posts_router from './posts';
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
-// Middleware para leer JSON en el body
+// Necesario para leer JSON en req.body (POST, PUT, PATCH)
 app.use(express.json());
 
-// Montar el router bajo un prefijo
-app.use('/api/users', usersRouter);
+// Monta los routers bajo sus rutas base
+app.use('/users', user_router);
+app.use('/posts', posts_router);
 
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+  console.log(`Servidor escuchando en http://localhost:${PORT}`);
 });
-//this code is't functional, only screch
